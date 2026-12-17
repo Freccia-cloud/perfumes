@@ -48,6 +48,8 @@ nav.nv .wrap{display:flex;align-items:center;gap:20px;height:68px}
 #cartBtn.pop{animation:pop .5s}
 @keyframes pop{40%{transform:scale(1.2) rotate(-4deg)}}
 @media(max-width:700px){.links{display:none}#cartBtn{margin-left:auto}}
+@media(max-width:700px){nav.nv .wrap{gap:10px;height:60px}.logo{font-size:17px;white-space:nowrap;gap:7px;text-shadow:1px 1px 0 var(--pink)}.logo img{height:30px}#cartBtn{min-height:40px;padding:0 12px;font-size:14px}
+.hero .wrap>div:first-child{text-align:center}.mascote{width:min(78vw,320px);margin:0 auto 6px}.hero p.lead{margin-inline:auto}.hero .cta{justify-content:center}}
 </style>
 <nav class="nv" id="nv"><div class="wrap">
  <a class="logo" href="#topo"><img src="img/od.webp" alt="">Ocean Drive</a>
@@ -268,7 +270,7 @@ footer .logo{display:inline-block;margin-bottom:8px}
 .mb h2{font-size:clamp(30px,4vw,44px)}
 .mb .x{position:absolute;top:10px;right:10px;z-index:2}
 .mb .pr{font-size:40px}
-@media(max-width:640px){.mb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.mb{grid-template-columns:minmax(0,1fr)}.mb .im{height:220px;min-height:0;padding:10px;overflow:hidden}.mb .im img{height:200px;max-height:200px;animation:none;width:auto;max-width:100%;object-fit:contain;margin:0 auto;display:block}}
 .fly{position:fixed;z-index:100;width:70px;height:70px;object-fit:contain;background:#fff;border-radius:12px;pointer-events:none;box-shadow:0 0 20px var(--pink)}
 </style>
 <div id="ov"></div>
