@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeus Old</title>
+<meta name="claude:search" content="Site da loja de perfumes Zeus Old, linha 100 ml com visual neon de pôr do sol, frascos flutuando, catálogo de 77 fragrâncias com filtros, busca, quiz para achar o perfume ideal, carrinho e pedido pelo WhatsApp. Parece uma vitrine de perfumaria moderna e animada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12052a;--card:#1f0b40;--soft:#2c1156;--line:#4a2478;--ink:#fff4fb;--mut:#c3a9dd;--pink:#ff3d9a;--org:#ff8a4c;--yel:#ffb15c;--cy:#3ef0e6;--gr:#5dffb0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-style:italic;letter-spacing:.02em;line-height:1}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.sec{padding-block:clamp(48px,7vw,96px)}
+.btn{border:0;border-radius:999px;min-height:48px;padding:0 26px;font-weight:800;cursor:pointer;background:linear-gradient(90deg,var(--pink),var(--org));color:#14032b;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 30px #ff3d9a66}
+.btn.out{background:transparent;color:var(--cy);border:2px solid var(--cy)}
+.btn.out:hover{box-shadow:0 10px 30px #3ef0e644}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--cy),var(--pink),var(--yel));z-index:60}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<style>
+nav.nv{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+nav.nv.sc{background:#12052af0;box-shadow:0 6px 30px #ff3d9a33;backdrop-filter:blur(8px)}
+nav.nv .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:inline-flex;align-items:center;gap:10px}.logo img{width:46px;height:auto;filter:drop-shadow(0 0 8px #ff3d9a);transition:transform .3s}.logo:hover img{transform:rotate(-10deg) scale(1.15)}
+.mascote{display:block;width:clamp(96px,12vw,140px);margin-bottom:12px;filter:drop-shadow(0 0 18px #ff3d9acc);animation:fl 4s ease-in-out infinite}
+.logo{font:italic 400 26px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff;text-decoration:none;text-shadow:2px 2px 0 var(--pink)}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--cy);transition:width .25s}
+.links a:hover::after{width:100%}
+#cartBtn{position:relative;border:2px solid #fff;background:transparent;border-radius:999px;min-height:44px;padding:0 16px;font-weight:800;cursor:pointer;color:#fff;display:flex;align-items:center;gap:8px}
+#cartBtn:hover{background:#ffffff22}
+#cartBtn b{background:var(--pink);color:#14032b;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+#cartBtn.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.2) rotate(-4deg)}}
+@media(max-width:700px){.links{display:none}#cartBtn{margin-left:auto}}
+</style>
+<nav class="nv" id="nv"><div class="wrap">
+ <a class="logo" href="#topo"><img src="logo.svg" alt="">Zeus Old</a>
+ <div class="links"><a href="#catalogo">Catálogo</a><a class="hl" href="#quiz">✨ Achar meu perfume</a><a href="#como">Como comprar</a></div>
+ <button id="cartBtn" type="button" aria-label="Abrir sacola">Sacola <b id="cnt">0</b></button>
+</div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;background:linear-gradient(180deg,#250a55 0%,#7a1c87 42%,#e83e8c 72%,#ff9a56 100%);padding-top:90px}
+.sun{position:absolute;width:min(620px,85vw);aspect-ratio:1;right:2%;bottom:-18%;border-radius:50%;background:linear-gradient(#ffe37a,#ff7a59 45%,#ff2e93);-webkit-mask:linear-gradient(#000 0 44%,transparent 44% 46%,#000 46% 52%,transparent 52% 55%,#000 55% 60%,transparent 60% 64%,#000 64%);mask:linear-gradient(#000 0 44%,transparent 44% 46%,#000 46% 52%,transparent 52% 55%,#000 55% 60%,transparent 60% 64%,#000 64%);opacity:.8;animation:sun 8s ease-in-out infinite alternate}
+@keyframes sun{to{transform:translateY(-24px) scale(1.05)}}
+.grid3d{position:absolute;left:0;right:0;bottom:0;height:34%;background:repeating-linear-gradient(90deg,#ff3d9a55 0 2px,transparent 2px 60px),repeating-linear-gradient(0deg,#ff3d9a55 0 2px,transparent 2px 40px);transform:perspective(300px) rotateX(55deg);transform-origin:bottom;mask-image:linear-gradient(transparent,#000);-webkit-mask-image:linear-gradient(transparent,#000);animation:grid 2s linear infinite}
+@keyframes grid{to{background-position:0 40px,0 0}}
+.bub{position:absolute;bottom:-30px;border-radius:50%;border:2px solid #ffffff88;background:#ffffff18;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-110vh) translateX(40px);opacity:0}}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;width:100%}
+.hero .kick{display:inline-block;background:#14032bcc;border:1px solid var(--pink);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--yel)}
+.hero h1{font-size:clamp(46px,8.4vw,108px);margin:18px 0;text-shadow:3px 3px 0 var(--pink),6px 6px 0 #14032b}
+.hero h1 span{display:inline-block;animation:wave 3s ease-in-out infinite}
+.hero h1 span:nth-child(2){animation-delay:.2s}.hero h1 span:nth-child(3){animation-delay:.4s}
+@keyframes wave{50%{transform:translateY(-10px) rotate(-2deg)}}
+.hero p.lead{font-size:clamp(17px,2vw,21px);max-width:46ch;text-shadow:0 1px 8px #14032b;margin:0 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
+.stage{position:relative;height:clamp(300px,42vw,520px)}
+.stage .b{position:absolute;width:29%;height:auto;filter:drop-shadow(0 0 22px #ff3d9acc) drop-shadow(0 24px 22px #0007)}
+.stage .l{position:absolute;inset:0;transition:transform .15s}
+.b1{left:2%;top:24%;animation:fl 5s ease-in-out infinite}
+.b2{left:30%;top:4%;width:40%!important;z-index:2;animation:fl 6s ease-in-out -2s infinite}
+.b3{right:2%;top:22%;animation:fl 5.5s ease-in-out -1s infinite}
+@keyframes fl{50%{transform:translateY(-22px) rotate(2deg)}}
+.scroll{position:absolute;bottom:18px;left:50%;width:26px;height:44px;border:2px solid #fff;border-radius:14px;z-index:2}
+.scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.5s infinite}
+@keyframes sc{to{transform:translateY(14px);opacity:0}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:clamp(240px,70vw,340px);max-width:460px;margin:0 auto;width:100%}}
+</style>
+<header class="hero" id="topo">
+ <div class="sun"></div><div class="grid3d"></div><div id="bubs"></div>
+ <div class="wrap">
+  <div>
+   <img class="mascote" src="logo.svg" alt="Logo Zeus Old: cachorro de keffiyeh">
+   <span class="kick">Linha 100 ml · Lançamentos 2026</span>
+   <h1><span>Sinta</span> <span>o seu</span> <span>perfume</span></h1>
+   <p class="lead">77 fragrâncias inspiradas nos grandes clássicos, em frascos de 100 ml, com preço que cabe no bolso e fixação que aparece.</p>
+  </div>
+  <div class="stage" id="stage" aria-hidden="true">
+   <div class="l" data-d="14"><img class="b b1" src="img/hero-1.png" alt=""></div>
+   <div class="l" data-d="26"><img class="b b2" src="img/hero-2.png" alt=""></div>
+   <div class="l" data-d="18"><img class="b b3" src="img/hero-3.png" alt=""></div>
+  </div>
+ </div>
+ <div class="scroll" aria-hidden="true"></div>
+</header>
+
+<style>
+.mq{background:#14032b;border-block:2px solid var(--pink);overflow:hidden;white-space:nowrap;padding:14px 0}
+.mq div{display:inline-block;animation:mq 60s linear infinite;font:italic 400 22px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--yel)}
+.mq:hover div{animation-play-state:paused}
+.mq i{color:var(--pink);font-style:normal;margin:0 18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;text-align:center}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 12px;transition:transform .3s,border-color .3s}
+.stat:hover{transform:translateY(-8px);border-color:var(--pink)}
+.stat b{display:block;font:italic 400 clamp(40px,6vw,68px)/1 Anton,Impact,sans-serif;background:linear-gradient(90deg,var(--cy),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mut);font-size:14px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+<section class="sec qz" id="quiz"><div class="wrap" style="text-align:center">
+ <h2 class="rv">Qual é o seu perfume?</h2>
+ <p class="rv" style="color:var(--mut);margin:8px 0 0">Responda 3 perguntas ou diga qual perfume você já usa, e a gente separa as fragrâncias para você.</p>
+ <div class="qbox"><div class="qbar"><i id="qbar"></i></div><div id="qbody" aria-live="polite"></div></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="stats">
+ <div class="stat rv"><b data-n="77">0</b><span>fragrâncias</span></div>
+ <div class="stat rv"><b data-n="100">0</b><span>ml em cada frasco</span></div>
+ <div class="stat rv"><b data-n="39">0</b><span>masculinos</span></div>
+ <div class="stat rv"><b data-n="38">0</b><span>femininos</span></div>
+</div></div></section>
+
+<style>
+.cat h2,.qz h2,.cm h2{font-size:clamp(34px,5vw,60px);text-shadow:0 0 22px #ff3d9a88}
+.cat .sub{color:var(--mut);margin:8px 0 22px}
+.tools{position:sticky;top:68px;z-index:20;background:#12052af2;padding:12px 0;border-bottom:2px solid var(--pink);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 100%}
+.tabs button{flex:1 1 90px;min-height:46px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--mut);font:italic 400 18px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;transition:all .25s}
+.tabs button:hover{border-color:var(--pink);color:#fff}
+.tabs button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#14032b;box-shadow:0 0 20px #ff3d9a99}
+.tabs button[data-t=M][aria-pressed=true]{background:var(--cy);border-color:var(--cy);box-shadow:0 0 20px #3ef0e688}
+.tabs button[data-t=L][aria-pressed=true]{background:var(--yel);border-color:var(--yel);box-shadow:0 0 20px #ffb15c88}
+#q{flex:1 1 220px;height:46px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card)}
+.tools select{height:46px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card)}
+.nres{color:var(--mut);font-size:14px;margin:18px 0 12px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.pc{perspective:800px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;height:100%;transition:transform .15s,box-shadow .3s,border-color .3s;transform-style:preserve-3d;animation:in .5s backwards}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.cd:hover{border-color:var(--pink);box-shadow:0 0 30px #ff3d9a66}
+.ph{position:relative;background:#fff;aspect-ratio:1;cursor:pointer;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;padding:12px;transition:transform .4s}
+.cd:hover .ph img{transform:scale(1.1) rotate(-2deg)}
+.ph::after{content:"Ver detalhes";position:absolute;inset:auto 0 0 0;padding:8px;text-align:center;font-weight:800;font-size:13px;background:linear-gradient(90deg,var(--pink),var(--org));color:#14032b;transform:translateY(100%);transition:transform .3s}
+.cd:hover .ph::after{transform:none}
+.tg{position:absolute;top:10px;left:10px;z-index:1;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--yel);color:#14032b}
+.gn{position:absolute;top:10px;right:10px;z-index:1;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;color:#14032b}
+.gn.M{background:var(--cy)}.gn.F{background:#ff5fb0}
+.cbd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cbd h3{font:800 17px/1.2 Manrope,sans-serif}
+.cbd .ref{font-size:13px;color:var(--mut)}
+.cbd .ref b{color:var(--ink);font-weight:600}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.pr{font:italic 400 26px Anton,Impact,sans-serif;color:var(--yel)}
+.add{border:0;border-radius:999px;min-height:44px;padding:0 16px;font-weight:800;background:linear-gradient(90deg,var(--pink),var(--org));color:#14032b;cursor:pointer;transition:transform .2s}
+.add:hover{transform:scale(1.12) rotate(90deg)}
+.add{flex:none;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;font-size:26px;line-height:1;display:grid;place-items:center}
+.buy{flex-wrap:nowrap}.buy .pr{flex:1 1 auto;min-width:0;font-size:clamp(19px,2.2vw,24px);white-space:nowrap}
+.vazio{padding:50px;text-align:center;color:var(--mut)}
+@media(max-width:480px){.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cbd{padding:10px}.cbd h3{font-size:15px}.add{width:38px;height:38px}}
+</style>
+<section class="sec cat" id="catalogo"><div class="wrap">
+ <h2 class="rv">Catálogo completo</h2>
+ <p class="sub rv">Passe o mouse nos frascos, toque para ver detalhes e monte a sua sacola.</p>
+ <div class="tools">
+  <div class="tabs" role="group" aria-label="Filtrar">
+   <button type="button" data-t="T" aria-pressed="true">Todos</button>
+   <button type="button" data-t="M" aria-pressed="false">Masculinos</button>
+   <button type="button" data-t="F" aria-pressed="false">Femininos</button>
+   <button type="button" data-t="L" aria-pressed="false">Lançamentos</button>
+  </div>
+  <input id="q" type="search" placeholder="Buscar por nome ou perfume inspirado" aria-label="Buscar">
+  <select id="ord" aria-label="Ordenar"><option value="n">Ordem A a Z</option><option value="a">Menor preço</option><option value="d">Maior preço</option></select>
+ </div>
+ <div class="nres" id="nres"></div>
+ <div class="gr" id="gr"></div>
+</div></section>
+
+<style>
+.qz{background:linear-gradient(180deg,#250a55,#5a1470);border-block:4px solid var(--org)}
+.qbox{max-width:760px;margin:28px auto 0;background:#14032bcc;border:2px solid var(--pink);border-radius:24px;padding:clamp(18px,4vw,36px);box-shadow:0 0 40px #ff3d9a55}
+.qbar{height:8px;background:#3a1a68;border-radius:8px;overflow:hidden;margin-bottom:20px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--pink));transition:width .5s}
+.qq{font:italic 400 clamp(26px,4vw,38px) Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:18px}
+.qo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.qo button{min-height:60px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-weight:800;font-size:17px;cursor:pointer;transition:all .2s}
+.qo button:hover{border-color:var(--cy);transform:translateY(-4px);box-shadow:0 8px 24px #3ef0e644}
+.qs{animation:in .5s}
+#qi{width:100%;height:52px;border:2px solid var(--line);border-radius:14px;padding:0 16px;background:var(--card);font-size:17px}
+#qi:focus{border-color:var(--cy)}
+.qr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:14px}
+.qr .cd{animation:in .6s backwards}
+</style>
+
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.stp{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 22px;overflow:hidden;transition:transform .3s,border-color .3s}
+.stp:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--cy)}
+.stp .nm{font:italic 400 90px/1 Anton,Impact,sans-serif;color:#ffffff12;position:absolute;right:12px;top:-6px}
+.stp h3{font:italic 400 26px Anton,Impact,sans-serif;text-transform:uppercase;color:var(--yel);margin-bottom:8px}
+.stp p{margin:0;color:var(--mut)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:2px solid var(--pink);padding:36px 0;text-align:center;color:var(--mut);font-size:14px}
+footer .logo{display:inline-block;margin-bottom:8px}
+</style>
+<section class="sec cm" id="como"><div class="wrap">
+ <h2 class="rv">Como comprar</h2>
+ <div class="steps">
+  <div class="stp rv"><span class="nm">1</span><h3>Escolha</h3><p>Navegue pelo catálogo, use a busca ou faça o quiz e ponha seus favoritos na sacola.</p></div>
+  <div class="stp rv"><span class="nm">2</span><h3>Envie o pedido</h3><p>Abra a sacola e toque em enviar. A mensagem já vai pronta com os perfumes e o total.</p></div>
+  <div class="stp rv"><span class="nm">3</span><h3>Receba e arrase</h3><p>Combine pagamento e entrega pelo WhatsApp e é só curtir o seu cheiro novo.</p></div>
+ </div>
+</div></section>
+<style>
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 #ff3d9aaa,0 8px 26px #ff3d9a66}50%{box-shadow:0 0 0 14px #ff3d9a00,0 8px 34px #ff8a4caa}}
+.btn.big{min-height:60px;padding:0 34px;font-size:18px;animation:glow 2s infinite}
+.links a.hl{background:linear-gradient(90deg,var(--pink),var(--org));color:#14032b;padding:9px 18px;border-radius:999px;font-weight:800;animation:glow 2s infinite}
+.links a.hl::after{display:none}
+.ban{padding:0 0 clamp(28px,4vw,48px);margin-top:clamp(28px,4vw,48px)}
+.bn{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:20px 30px;align-items:center;justify-content:space-between;background:linear-gradient(100deg,#ff2e93,#ff8a4c 60%,#ffb15c);border-radius:28px;padding:clamp(22px,4vw,40px);color:#14032b;box-shadow:0 0 50px #ff3d9a66}
+.bn::after{content:"";position:absolute;top:0;bottom:0;width:90px;left:-120px;background:linear-gradient(90deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}
+@keyframes shine{to{left:120%}}
+.bn .big{font-size:clamp(30px,5vw,56px)}
+.bn p{margin:8px 0 0;font-weight:700;max-width:52ch}
+.bn .btn{background:#14032b;color:#fff;position:relative;z-index:1}
+.qz h2{font-size:clamp(40px,7vw,84px)}
+.qbox{animation:glow 3s infinite}
+#fab{position:fixed;left:14px;bottom:14px;z-index:40;transition:transform .35s,opacity .35s}
+#fab.hide{transform:translateY(120px);opacity:0;pointer-events:none}
+#fab .btn{min-height:52px;padding:0 22px}
+</style>
+<div id="fab"><a class="btn big" href="#quiz">✨ Achar meu perfume</a></div>
+<footer><div class="wrap"><a class="logo" href="#topo"><img src="logo.svg" alt="">Zeus Old</a><div>Linha 100 ml. Fragrâncias inspiradas em perfumes famosos, não são os produtos originais. Fotos: perfumeparis.com.br.</div></div></footer>
+
+<style>
+#ov{position:fixed;inset:0;background:#0009;backdrop-filter:blur(4px);z-index:70;opacity:0;pointer-events:none;transition:opacity .3s}
+#ov.on{opacity:1;pointer-events:auto}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#1b0738;border-left:3px solid var(--pink);z-index:80;transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column}
+#dr.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:30px}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);cursor:pointer;font-size:20px}
+.x:hover{background:var(--pink)}
+#items{flex:1;overflow:auto;padding:12px 20px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);animation:in .3s}
+.it img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:12px}
+.it b{display:block;font-size:15px;line-height:1.2}
+.it small{color:var(--mut)}
+.qt{display:flex;align-items:center;gap:6px}
+.qt button{width:34px;height:34px;border:0;border-radius:8px;background:#4a2478;color:#fff;font-weight:800;cursor:pointer}
+.qt button:hover{background:var(--pink)}
+.df{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.tt{display:flex;justify-content:space-between;align-items:baseline}
+.tt b{font:italic 400 34px Anton,Impact,sans-serif;color:var(--yel)}
+#msg{font-size:13px;color:var(--cy);min-height:1.3em}
+#md{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:16px}
+#md.on{display:grid}
+.mb{position:relative;background:var(--card);border:2px solid var(--pink);border-radius:24px;max-width:780px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);animation:in .4s;box-shadow:0 0 60px #ff3d9a88}
+.mb .im{background:#fff;display:grid;place-items:center;padding:16px;min-height:260px}
+.mb .im img{width:100%;max-height:420px;object-fit:contain;animation:fl 5s ease-in-out infinite}
+.mb .tx{padding:28px 24px;display:flex;flex-direction:column;gap:10px}
+.mb h2{font-size:clamp(30px,4vw,44px)}
+.mb .x{position:absolute;top:10px;right:10px;z-index:2}
+.mb .pr{font-size:40px}
+@media(max-width:640px){.mb{grid-template-columns:minmax(0,1fr)}}
+.fly{position:fixed;z-index:100;width:70px;height:70px;object-fit:contain;background:#fff;border-radius:12px;pointer-events:none;box-shadow:0 0 20px var(--pink)}
+</style>
+<div id="ov"></div>
+<aside id="dr" aria-label="Sacola" aria-hidden="true">
+ <div class="dh"><h2>Sua sacola</h2><button class="x" type="button" id="cl" aria-label="Fechar">✕</button></div>
+ <div id="items"></div>
+ <div class="df">
+  <div class="tt"><span>Total (<span id="dn">0</span> frascos)</span><b id="dt">R$ 0,00</b></div>
+  <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+  <button class="btn out" id="cp" type="button">Copiar pedido</button>
+  <button class="btn out" id="zr" type="button" style="border-color:var(--mut);color:var(--mut)">Esvaziar sacola</button>
+  <div id="msg" role="status"></div>
+ </div>
+</aside>
+<div id="md" role="dialog" aria-modal="true" aria-label="Detalhes do perfume"><div class="mb" id="mb"></div></div>
+
+<script>
+{
+/* ====== CONFIGURE AQUI ====== */
+const WHATSAPP="5548999169647";               // seu número com DDI e DDD, só dígitos. Ex.: 5511999998888
+const PRECO={36.9:69.9,46.9:84,55.9:99.9,69.9:119.9}; // custo da tabela -> preço de venda ao cliente
+/* ============================ */
+const D=[["Amber Caviar",55.9,"M","Abercrombie","","Masculino marcante, amadeirado e cheio de presença."],["Amour Toujours",46.9,"F","Amor Amor - Cacharel","","Doce e floral frutado, romântico e bem feminino."],["Attimo",36.9,"M","Azzaro Intense - Azzaro","","Aromático e intenso, para quem gosta de perfume forte."],["Billion Casino Royal",46.9,"M","Silver Scent - Jacques Bogart","","Fresco e esportivo com toque amadeirado, bom para o dia a dia."],["Billion Exclusive Edition",46.9,"M","One Million Elixir - Paco Rabanne","","Adocicado e sedutor, com ótima fixação para a noite."],["Billion For Men",46.9,"M","One Million - Paco Rabanne","","Doce, especiado e chamativo, cara de balada."],["Billion for Woman",46.9,"F","Lady Million - Paco Rabanne","","Floral doce e glamoroso, para a mulher marcante."],["Billion Night",46.9,"M","Azzaro Wanted","","Aromático e picante, ótimo para sair à noite."],["Billion Elixir",55.9,"M","Myself - YSL","P","Premium e sofisticado, amadeirado com fundo envolvente."],["Billion Woman Love",46.9,"F","Pink Sugar - Aquolina","","Doce de algodão-doce, gostoso e jovem."],["Billion Woman Night",46.9,"F","La Nuit Trésor - Lancôme","","Doce e intenso, com cara de noite e sedução."],["Black Caviar",55.9,"M","Armani Code - Giorgio Armani","","Elegante e sensual, amadeirado para ocasiões especiais."],["Brown Caviar",55.9,"M","Azzaro Classic","P","Premium clássico, aromático e refinado."],["Black Caviar Woman",46.9,"F","Armani Code Woman - Giorgio Armani","","Floral sofisticado e sensual para noites especiais."],["Black Is Black",46.9,"M","Drakkar Noir - Guy Laroche","","Clássico aromático e marcante, nunca sai de moda."],["Black Shark",46.9,"M","Black XS - Paco Rabanne","","Jovem e ousado, doce com toque de especiarias."],["Bloody Mary",55.9,"F","Baccarat Rouge 540","","Âmbar adocicado, luxuoso e inconfundível."],["Blue Melody",46.9,"F","Light Blue - Dolce & Gabbana","","Cítrico e fresco, leve para os dias quentes."],["Blue Spirit",46.9,"F","Angel - Thierry Mugler","","Doce gourmand intenso, difícil de passar despercebida."],["Bois D'Elysees",69.9,"M","Criação da Paris Elysees","","Amadeirado sofisticado, criação exclusiva da marca."],["Cool Madam",36.9,"F","Coco Mademoiselle - Chanel","","Floral elegante, versátil para o trabalho e o dia a dia."],["Daniella Sabrini",36.9,"F","Gabriela Sabatini","","Floral suave e delicado, perfume de todo dia."],["Dark Caviar",55.9,"M","Man In Black - Bvlgari","","Amadeirado escuro e marcante, estilo noturno."],["Euro",36.9,"M","Kouros - YSL","","Clássico masculino, forte e inconfundível."],["Gaby",46.9,"F","Red - Dolce & Gabbana","","Floral frutado, alegre e feminino."],["Handsome Black",46.9,"M","Polo Black - Ralph Lauren","","Fresco e amadeirado com toque moderno."],["Handsome Green",46.9,"M","Polo Green - Ralph Lauren","","Verde e amadeirado, clássico e seco."],["Hibernatus",36.9,"M","Ted Lapidus Pour Homme","","Clássico aromático, de perfil tradicional."],["Indala",55.9,"F","My Way - Giorgio Armani","","Floral luminoso e elegante, para a mulher moderna."],["Indalo",55.9,"M","Criação própria da Paris Elysees","","Criação exclusiva da marca, masculino com personalidade."],["I Love PE",46.9,"F","J'adore - Dior","","Floral sofisticado e luminoso, um clássico feminino."],["It's Life",46.9,"F","Fantasy - Britney Spears","","Doce e frutado, divertido e jovem."],["La Petite Fleur Blanche",55.9,"F","La Vie Est Belle - Lancôme","","Doce e elegante, floral de grande presença."],["La Petite Fleur D'Amour",55.9,"F","212 VIP Rosé - Carolina Herrera","","Frutado e festivo, perfeito para sair à noite."],["La Petite Fleur Romantique",55.9,"F","Coco Mademoiselle - Chanel","","Fresco e sofisticado, floral com toque cítrico."],["La Petite Fleur Secrète",55.9,"F","Olympéa - Paco Rabanne","","Doce e intenso, sensual e diferente."],["Max",46.9,"M","Le Male - Jean Paul Gaultier","","Doce e fresco, um clássico irresistível."],["Max Xclusiv",55.9,"M","Le Male Elixir - Jean Paul Gaultier","P","Premium, doce e intenso, com fixação alta."],["Metamen",69.9,"M","Phantom - Paco Rabanne","","Moderno e aromático, com vibe fresca e tecnológica."],["Miss Elysées",46.9,"F","Chanel Nº 5","","Floral clássico e elegante, de presença atemporal."],["Mister Caviar",55.9,"M","Issey Miyake","","Fresco e aquático, limpo e discreto."],["Nautilus",69.9,"M","Aventus - Creed","","Frutado e amadeirado, sofisticado, com ar de luxo."],["Night Caviar",55.9,"M","212 Black - Carolina Herrera","","Moderno e urbano, versátil para dia e noite."],["Nyse",46.9,"M","212 NYC - Carolina Herrera","","Urbano e fresco, estilo moderno."],["Number One",46.9,"M","CK One - Calvin Klein","","Cítrico e leve, ótimo para o calor."],["One Night Las Vegas",69.9,"M","Scandal Pour Homme - Jean Paul Gaultier","","Doce e ousado, feito para a festa."],["Petit Bisou",36.9,"F","Lou Lou - Cacharel","","Doce e envolvente, um clássico adocicado."],["Romantic Dream",55.9,"F","Good Girl - Carolina Herrera","","Doce e sensual, com presença e charme."],["Romantic Glamour",55.9,"F","Sì - Giorgio Armani","","Elegante e sofisticado, doce com toque de baunilha."],["Rouge Absolu",55.9,"F","L'Interdit EDP - Givenchy","","Floral intenso, ousado e elegante."],["Sexy Woman",46.9,"F","212 Sexy - Carolina Herrera","","Doce e sensual, para sair à noite."],["Sexy Woman Love",46.9,"F","Scandal - Jean Paul Gaultier","","Doce, intenso e marcante."],["Sexy Woman Night",46.9,"F","Hypnôse - Lancôme","","Floral envolvente e noturno."],["Silver Caviar",55.9,"M","Kouros Body - YSL","","Fresco e esportivo, bom para o dia."],["Styler Caviar",55.9,"M","Allure Homme - Chanel","","Elegante e clássico, para o trabalho e eventos."],["Sweet Mambo",55.9,"F","Fame - Paco Rabanne","","Doce, ousado e diferente, chama atenção."],["Vodka Brasil Amarelo",46.9,"M","Invictus - Paco Rabanne","","Fresco e aquático, com energia de esporte."],["Vodka Brasil Azul",46.9,"M","Animale For Men","","Aromático e masculino, de perfil clássico."],["Vodka Diamond",46.9,"M","Drakkar Noir - Guy Laroche","","Aromático e intenso, clássico com toque moderno."],["Vodka Extreme",46.9,"M","Ferrari Black","","Fresco e amadeirado, boa fixação para o dia a dia."],["Vodka Limited Edition",46.9,"M","Cool Water - Davidoff","","Fresco e aquático, clássico para o verão."],["Vodka Mylos",46.9,"M","Eros - Versace","","Fresco e doce, vibrante e sedutor."],["Vodka Love",46.9,"F","Midnight Fantasy - Britney Spears","","Doce e frutado, delicioso e jovem."],["Vodka Man",46.9,"M","212 VIP Men - Carolina Herrera","","Festivo e moderno, cara de balada."],["Vodka Miss",46.9,"F","212 VIP - Carolina Herrera","","Doce e festivo, feito para a noite."],["Vodka Night",46.9,"M","Bleu de Chanel - Chanel","","Amadeirado fresco e elegante, serve para qualquer ocasião."],["Vodka Prime",46.9,"M","Acqua di Giò - Giorgio Armani","","Fresco e marinho, limpo e versátil."],["Vodka Wild",46.9,"M","Sauvage - Dior","","Fresco e especiado, de muita presença."],["Vodka Gold Elixir",46.9,"M","The Most Wanted - Azzaro","L","Lançamento 2026, aromático e doce, de muita presença."],["Vodka Wild Elixir",46.9,"M","Sauvage Elixir - Dior","L","Lançamento 2026, intenso e especiado, com alta presença."],["Y2K",46.9,"M","212 Sexy Men - Carolina Herrera","","Doce e sedutor, jovem e moderno."],["Woody Mambo",55.9,"M","Gentleman EDP Boisée - Givenchy","","Amadeirado elegante, de perfil refinado."],["Scents Of A Woman",55.9,"F","Paradoxe - Prada","","Floral moderno e luminoso, elegante."],["Charm Of A Woman",55.9,"F","Libre - YSL","","Floral com lavanda, livre e marcante."],["Spirit Of A Woman",55.9,"F","Idôle - Lancôme","","Floral limpo e delicado, moderno."],["Trend Of A Woman",55.9,"F","L'Interdit - Givenchy","","Floral com presença, sofisticado."],["Gold Caviar Woman",46.9,"F","Ameerat Al Arab Privé Rose - Asdaaf","","Floral e doce, com toque oriental e ar de luxo."]];
+const P=D.map((r,i)=>({id:i,nome:r[0],preco:PRECO[r[1]]||84,g:r[2],ref:r[3],tag:r[4],desc:r[5],img:'img/'+String(i).padStart(2,'0')+'.jpg'}));
+const $=id=>document.getElementById(id),brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cart={};try{cart=JSON.parse(localStorage.getItem('pe_cart'))||{}}catch(e){}
+const saveC=()=>{try{localStorage.setItem('pe_cart',JSON.stringify(cart))}catch(e){}};
+
+/* marquee */
+{const t=P.filter((_,i)=>i%2===0).map(p=>esc(p.nome)).join('<i>✦</i>');$('mq').innerHTML=t+'<i>✦</i>'+t+'<i>✦</i>'}
+/* bolhas */
+if(!RM)$('bubs').innerHTML=Array.from({length:16},()=>{const s=8+Math.random()*34;return `<span class="bub" style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${8+Math.random()*12}s;animation-delay:${-Math.random()*14}s"></span>`}).join('');
+/* parallax */
+addEventListener('pointermove',e=>{if(RM)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;document.querySelectorAll('#stage .l').forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${-x*d*2}px,${-y*d*2}px)`})});
+/* scroll */
+addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';$('nv').classList.toggle('sc',scrollY>40)},{passive:true});
+/* reveal + contadores */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');io.unobserve(e.target);const b=e.target.querySelector('[data-n]');if(b){const n=+b.dataset.n,t0=performance.now();(function f(t){const k=RM?1:Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* catálogo */
+let st={t:'T',q:'',o:'n'};
+const card=(p,i)=>`<div class="pc"><article class="cd" data-id="${p.id}" style="animation-delay:${Math.min(i,12)*40}ms"><div class="ph" data-open="${p.id}">${p.tag?`<span class="tg">${p.tag==='L'?'Lançamento 2026':'Premium'}</span>`:''}<span class="gn ${p.g}">${p.g==='M'?'Masc':'Fem'}</span><img src="${p.img}" alt="Frasco do perfume ${esc(p.nome)}" loading="lazy"></div><div class="cbd"><h3>${esc(p.nome)}</h3><div class="ref">Inspirado em <b>${esc(p.ref)}</b></div><div class="buy"><span class="pr">${brl(p.preco)}</span><button class="add" type="button" data-add="${p.id}" aria-label="Pôr ${esc(p.nome)} na sacola" title="Pôr na sacola">+</button></div></div></article></div>`;
+function cat(){
+ const q=st.q.trim().toLowerCase();
+ let L=P.filter(p=>(st.t==='T'||(st.t==='L'?p.tag:p.g===st.t))&&(!q||(p.nome+' '+p.ref).toLowerCase().includes(q)));
+ L.sort(st.o==='a'?(a,b)=>a.preco-b.preco||a.nome.localeCompare(b.nome,'pt'):st.o==='d'?(a,b)=>b.preco-a.preco||a.nome.localeCompare(b.nome,'pt'):(a,b)=>a.nome.localeCompare(b.nome,'pt'));
+ $('nres').textContent=L.length+' de '+P.length+' perfumes';
+ $('gr').innerHTML=L.length?L.map(card).join(''):'<div class="vazio" style="grid-column:1/-1">Nenhum perfume encontrado.</div>';
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.t=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));cat()});
+$('q').addEventListener('input',e=>{st.q=e.target.value;cat()});
+$('ord').addEventListener('change',e=>{st.o=e.target.value;cat()});
+/* tilt */
+document.addEventListener('pointermove',e=>{if(RM||e.pointerType==='touch')return;const c=e.target.closest&&e.target.closest('.cd');document.querySelectorAll('.cd.tl').forEach(x=>{if(x!==c){x.style.transform='';x.classList.remove('tl')}});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('tl');c.style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-4px)`});
+
+/* sacola */
+const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function fly(from,p){if(RM)return;const im=document.createElement('img');im.src=p.img;im.className='fly';im.alt='';const r=from.getBoundingClientRect(),t=$('cartBtn').getBoundingClientRect();im.style.left=r.left+'px';im.style.top=r.top+'px';document.body.appendChild(im);
+ im.animate([{transform:'scale(1)',opacity:1},{transform:`translate(${t.left-r.left}px,${t.top-r.top}px) scale(.2) rotate(360deg)`,opacity:.3}],{duration:700,easing:'cubic-bezier(.5,0,.8,.4)'}).onfinish=()=>{im.remove();$('cartBtn').classList.remove('pop');void $('cartBtn').offsetWidth;$('cartBtn').classList.add('pop')}}
+function add(id,d,src){const q=(cart[id]||0)+d;if(q>0)cart[id]=q;else delete cart[id];saveC();if(src&&d>0)fly(src,P[id]);render()}
+function render(){
+ const it=P.filter(p=>cart[p.id]),n=cnt(),tot=it.reduce((s,p)=>s+p.preco*cart[p.id],0);
+ $('cnt').textContent=n;$('dn').textContent=n;$('dt').textContent=brl(tot);
+ $('items').innerHTML=it.length?it.map(p=>`<div class="it"><img src="${p.img}" alt=""><div><b>${esc(p.nome)}</b><small>${brl(p.preco)} cada</small></div><div class="qt"><button type="button" data-m="${p.id}" aria-label="Tirar um">−</button><b>${cart[p.id]}</b><button type="button" data-p="${p.id}" aria-label="Pôr mais um">+</button></div></div>`).join(''):'<div class="vazio">Sua sacola está vazia.<br>Escolha uns perfumes no catálogo.</div>';
+ const msg=txt();$('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;$('wa').style.opacity=n?1:.4;$('wa').style.pointerEvents=n?'auto':'none';
+}
+function txt(){const it=P.filter(p=>cart[p.id]);return 'Oi! Quero fazer um pedido (perfumes 100 ml):\n\n'+it.map(p=>`${cart[p.id]}x ${p.nome} (${brl(p.preco)})`).join('\n')+`\n\nTotal: ${brl(it.reduce((s,p)=>s+p.preco*cart[p.id],0))}`}
+const open=(d,on)=>{d.classList.toggle('on',on);$('ov').classList.toggle('on',on)};
+$('cartBtn').onclick=()=>{open($('dr'),true);$('dr').setAttribute('aria-hidden','false')};
+const closeAll=()=>{open($('dr'),false);$('dr').setAttribute('aria-hidden','true');$('md').classList.remove('on')};
+$('cl').onclick=closeAll;$('ov').onclick=closeAll;addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)add(+b.dataset.m,-1);if(b.dataset.p)add(+b.dataset.p,1)});
+$('zr').onclick=()=>{cart={};saveC();render()};
+$('cp').onclick=async()=>{if(!cnt()){$('msg').textContent='Sacola vazia.';return}try{await navigator.clipboard.writeText(txt());$('msg').textContent='Pedido copiado. Cole no WhatsApp.'}catch(e){$('msg').textContent='Não consegui copiar. Use o botão do WhatsApp.'}};
+
+/* modal */
+function modal(id){const p=P[id];$('mb').innerHTML=`<button class="x" type="button" id="mx" aria-label="Fechar">✕</button><div class="im"><img src="${p.img}" alt="Frasco do perfume ${esc(p.nome)}"></div><div class="tx"><span class="ref" style="color:var(--cy);font-weight:800">${p.g==='M'?'MASCULINO':'FEMININO'} · 100 ml</span><h2>${esc(p.nome)}</h2><div class="ref" style="color:var(--mut)">Inspirado em <b style="color:#fff">${esc(p.ref)}</b></div><p style="margin:6px 0">${esc(p.desc)}</p><div class="pr">${brl(p.preco)}</div><button class="btn" type="button" id="ma">Pôr na sacola</button></div>`;
+ $('md').classList.add('on');$('ov').classList.add('on');$('mx').onclick=closeAll;$('ma').onclick=()=>{add(id,1,$('mb').querySelector('.im img'));closeAll();$('cartBtn').focus()};$('mx').focus()}
+$('md').addEventListener('click',e=>{if(e.target===$('md'))closeAll()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){add(+a.dataset.add,1,a.closest('.cd').querySelector('img'));return}const o=e.target.closest('[data-open]');if(o)modal(+o.dataset.open)});
+
+/* quiz */
+const R={fresco:/fresc|cítric|aquátic|marinh|leve|esportiv/,doce:/doce|adocic|frutad|baunilha|gourmand/,amadeirado:/amadeirad|verde|âmbar/,floral:/floral/,intenso:/intens|marcante|forte|premium|especiad|picante/,dia:/dia|trabalho|leve|fresc|esportiv|verão|eventos/,noite:/noite|noturno|balada|festa|festiv|sedu|sensual/};
+const Q=[{q:'Para quem é o perfume?',o:[['Para ele','M'],['Para ela','F'],['Tanto faz','T']]},{q:'Qual aroma combina com você?',o:[['Fresco','fresco'],['Doce','doce'],['Amadeirado','amadeirado'],['Floral','floral'],['Intenso','intenso']]},{q:'Onde você vai usar?',o:[['De dia','dia'],['À noite','noite']]}];
+let qs=-1,qa=[];
+const nz=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const REFS=[...new Set(P.map(p=>p.ref))].sort((a,b)=>a.localeCompare(b,'pt'));
+function insp(){
+ $('qbar').style.width='50%';
+ $('qbody').innerHTML=`<div class="qs"><div class="qq">Qual perfume você já usa ou ama?</div><input id="qi" list="qdl" type="search" placeholder="Ex.: Sauvage, One Million, Chanel, Armani" aria-label="Perfume de inspiração" autocomplete="off"><datalist id="qdl">${REFS.map(r=>`<option value="${esc(r)}">`).join('')}</datalist><div id="qres" class="qr"></div><div style="margin-top:18px"><button class="btn out" type="button" id="qvt">Voltar</button></div></div>`;inspRes();
+}
+function inspRes(){const v=nz($('qi').value.trim());const L=v?P.filter(p=>nz(p.ref+' '+p.nome).includes(v)).slice(0,4):[];$('qres').innerHTML=v?(L.length?L.map(card).join(''):'<div style="grid-column:1/-1;color:var(--mut)">Nenhuma inspiração encontrada. Tente só uma parte do nome.</div>'):'<div style="grid-column:1/-1;color:var(--mut)">Digite o nome do perfume e veja o nosso equivalente.</div>'}
+function quiz(){
+ $('qbar').style.width=(Math.max(qs,0)/Q.length*100)+'%';
+ if(qs<0){$('qbody').innerHTML=`<div class="qs"><div class="qq">Como você quer escolher?</div><div class="qo"><button type="button" data-m="s">Pelo meu estilo</button><button type="button" data-m="i">Pelo perfume que já uso</button></div></div>`;return}
+ if(qs<Q.length){const s=Q[qs];$('qbody').innerHTML=`<div class="qs"><div class="qq">${s.q}</div><div class="qo">${s.o.map((o,i)=>`<button type="button" data-i="${i}">${o[0]}</button>`).join('')}</div></div>`;return}
+ const [g,v,oc]=qa;
+ const sc=P.filter(p=>g==='T'||p.g===g).map(p=>{const d=p.desc.toLowerCase();return [p,(R[v].test(d)?3:0)+(R[oc].test(d)?2:0)+(p.tag?.5:0)+Math.random()*.4]}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ $('qbody').innerHTML=`<div class="qs"><div class="qq">Seus 3 perfumes ideais</div><div class="qr">${sc.map(card).join('')}</div><button class="btn out" type="button" id="qre" style="margin-top:20px">Refazer o quiz</button></div>`;
+ $('qre').onclick=()=>{qs=-1;qa=[];quiz()};
+}
+$('qbody').addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){if(m.dataset.m==='i')insp();else{qs=0;qa=[];quiz()}return}if(e.target.closest('#qvt')){qs=-1;qa=[];quiz();return}const b=e.target.closest('.qo button');if(!b)return;qa.push(Q[qs].o[+b.dataset.i][1]);qs++;quiz()});
+$('qbody').addEventListener('input',e=>{if(e.target.id==='qi')inspRes()});
+
+new IntersectionObserver(es=>es.forEach(e=>$('fab').classList.toggle('hide',e.isIntersecting))).observe($('quiz'));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.target.id==='topo')$('fab').dataset.top=e.isIntersecting?1:''})).observe($('topo'));
+cat();render();quiz();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
