@@ -35,8 +35,8 @@ button,input,select{font:inherit;color:inherit}
 nav.nv{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
 nav.nv.sc{background:#12052af0;box-shadow:0 6px 30px #ff3d9a33;backdrop-filter:blur(8px)}
 nav.nv .wrap{display:flex;align-items:center;gap:20px;height:68px}
-.logo{display:inline-flex;align-items:center;gap:10px}.logo img{width:auto;height:36px;border-radius:8px;border:1px solid #e9c46a88;box-shadow:0 0 10px #e9b44c55;transition:transform .3s}.logo:hover img{transform:rotate(-10deg) scale(1.15)}
-.mascote{display:block;width:clamp(220px,28vw,360px);height:auto;margin-bottom:8px;border-radius:18px;border:1px solid #e9c46a88;box-shadow:0 0 28px #e9b44c66,0 10px 30px #0008;animation:fl 4s ease-in-out infinite}
+.logo{display:inline-flex;align-items:center;gap:10px}.logo img{width:auto;height:40px;filter:drop-shadow(0 0 6px #ff3d9a88);transition:transform .3s}.logo:hover img{transform:rotate(-10deg) scale(1.15)}
+.mascote{display:block;width:clamp(240px,32vw,420px);height:auto;margin:0 0 4px -10px;filter:drop-shadow(0 0 16px #ff3d9a66);animation:fl 4s ease-in-out infinite}
 .logo{font:italic 400 26px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff;text-decoration:none;text-shadow:2px 2px 0 var(--pink)}
 .links{display:flex;gap:22px;margin-left:auto}
 .links a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;position:relative}
@@ -50,7 +50,7 @@ nav.nv .wrap{display:flex;align-items:center;gap:20px;height:68px}
 @media(max-width:700px){.links{display:none}#cartBtn{margin-left:auto}}
 </style>
 <nav class="nv" id="nv"><div class="wrap">
- <a class="logo" href="#topo"><img src="img/od.jpg" alt="">Ocean Drive</a>
+ <a class="logo" href="#topo"><img src="img/od.webp" alt="">Ocean Drive</a>
  <div class="links"><a href="#catalogo">Catálogo</a><a class="hl" href="#quiz">✨ Achar meu perfume</a><a href="#como">Como comprar</a></div>
  <button id="cartBtn" type="button" aria-label="Abrir sacola">Sacola <b id="cnt">0</b></button>
 </div></nav>
@@ -87,7 +87,7 @@ nav.nv .wrap{display:flex;align-items:center;gap:20px;height:68px}
  <div class="sun"></div><div class="grid3d"></div><div id="bubs"></div>
  <div class="wrap">
   <div>
-   <img class="mascote" src="img/logo-ocean-drive.jpg" alt="Ocean Drive Perfumes: Desbloqueie sua fragrância">
+   <img class="mascote" src="img/logo-ocean-drive.webp" alt="Ocean Drive Perfumes: Desbloqueie sua fragrância">
    <span class="kick">Linha 100 ml · Lançamentos 2026</span>
    <h1><span>Desbloqueie</span> <span>sua</span> <span>fragrância</span></h1>
    <p class="lead">77 fragrâncias inspiradas nos grandes clássicos, em frascos de 100 ml, com preço que cabe no bolso e fixação que aparece.</p>
@@ -236,7 +236,7 @@ footer .logo{display:inline-block;margin-bottom:8px}
 #fab .btn{min-height:52px;padding:0 22px}
 </style>
 <div id="fab"><a class="btn big" href="#quiz">✨ Achar meu perfume</a></div>
-<footer><div class="wrap"><a class="logo" href="#topo"><img src="img/od.jpg" alt="">Ocean Drive</a><div>Linha 100 ml. Fragrâncias inspiradas em perfumes famosos, não são os produtos originais. Fotos e notas olfativas: perfumeparis.com.br. Fixação e projeção: votos do Fragrantica.</div></div></footer>
+<footer><div class="wrap"><a class="logo" href="#topo"><img src="img/od.webp" alt="">Ocean Drive</a><div>Linha 100 ml. Fragrâncias inspiradas em perfumes famosos, não são os produtos originais. Fotos e notas olfativas: perfumeparis.com.br. Fixação e projeção: votos do Fragrantica.</div></div></footer>
 
 <style>
 #ov{position:fixed;inset:0;background:#0009;backdrop-filter:blur(4px);z-index:70;opacity:0;pointer-events:none;transition:opacity .3s}
