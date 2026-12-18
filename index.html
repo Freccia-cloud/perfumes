@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ocean Drive Perfumes</title>
-<meta name="claude:search" content="Site da loja Ocean Drive Perfumes, linha 100 ml com visual neon de pôr do sol, frascos flutuando, catálogo de 79 fragrâncias com filtros, busca, quiz para achar o perfume ideal, carrinho e pedido pelo WhatsApp. Parece uma vitrine de perfumaria moderna e animada.">
+<meta name="claude:search" content="Site da loja Ocean Drive Perfumes, linha 100 ml com visual neon de pôr do sol, frascos flutuando, catálogo de 84 fragrâncias com filtros, busca, quiz para achar o perfume ideal, carrinho e pedido pelo WhatsApp. Parece uma vitrine de perfumaria moderna e animada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -92,7 +92,7 @@ nav.nv .wrap{display:flex;align-items:center;gap:20px;height:68px}
   <div>
    <img class="mascote" src="img/logo-branca.webp" alt="Ocean Drive Perfumes">
    <h1><span>Desbloqueie</span> <span>sua</span> <span>fragrância</span></h1>
-   <p class="lead">79 fragrâncias inspiradas nos grandes clássicos, em frascos de 100 ml, com preço que cabe no bolso e fixação que aparece.</p>
+   <p class="lead">84 fragrâncias inspiradas nos grandes clássicos, em frascos de até 100 ml, com preço que cabe no bolso e fixação que aparece.</p>
   </div>
   <div class="stage" id="stage" aria-hidden="true">
    <div class="l" data-d="14"><img class="b b1" src="img/hero-1.png" alt=""></div>
@@ -146,7 +146,7 @@ nav.nv .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .ph{position:relative;background:#fff;aspect-ratio:1;cursor:pointer;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .cd:hover .ph img{transform:scale(1.1) rotate(-2deg)}
-.ind .ph,.im.ind{filter:grayscale(1)}.ind h3,.ind .ref,.ind .occ,.ind .pr{filter:grayscale(1);opacity:.75}.cd.ind:hover{border-color:#9a93a3;box-shadow:none}.tg.off{background:#e8e8e8;color:#222}
+.ind .ph,.im.ind{filter:grayscale(1)}.ind h3,.ind .ref,.ind .occ,.ind .pr{filter:grayscale(1);opacity:.75}.cd.ind:hover{border-color:#9a93a3;box-shadow:none}.tg.off{background:#e8e8e8;color:#222}.tg.enc{background:#ffb15c;color:#14032b}
 .add:disabled,.qt button:disabled,.btn:disabled{background:#4b4552;color:#d6d0dc;cursor:not-allowed;transform:none;box-shadow:none}
 .ph::after{content:"Ver detalhes";position:absolute;inset:auto 0 0 0;padding:8px;text-align:center;font-weight:800;font-size:13px;background:linear-gradient(90deg,var(--pink),var(--org));color:#14032b;transform:translateY(100%);transition:transform .3s}
 .cd:hover .ph::after{transform:none}
@@ -291,9 +291,9 @@ footer .logo{display:inline-block;margin-bottom:8px}
 </aside>
 <div id="md" role="dialog" aria-modal="true" aria-label="Detalhes do perfume"><div class="mb" id="mb"></div></div>
 
-<script src="dados.js"></script>
-<script src="estoque.js"></script>
-<script src="ingredientes.js"></script>
+<script src="dados.js?v=20261218b"></script>
+<script src="estoque.js?v=20261218b"></script>
+<script src="ingredientes.js?v=20261218b"></script>
 <script>
 {
 /* ====== CONFIGURE AQUI ====== */
@@ -302,13 +302,14 @@ const WHATSAPP="5548999169647";               // seu número com DDI e DDD, só 
 const PRECO={36.9:64,46.9:74.9,55.9:87,69.9:98,180:250}; // custo da tabela -> preço de venda ao cliente
 /* ============================ */
 const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
-const P=D.map((r,i)=>({nt:NT[i],id:i,nome:r[0],preco:PRECO[r[1]],est:ESTOQUE[r[0]]||0,g:r[2],ref:r[3],tag:r[4],desc:r[5],img:'img/'+String(i).padStart(2,'0')+'.webp',foto:'img/'+FUNDO+'/'+String(i).padStart(2,'0')+'.webp'}));
+const P=D.map((r,i)=>({nt:NT[i],id:i,nome:r[0],preco:PRECO[r[1]],est:ESTOQUE[r[0]]||0,enc:!ESTOQUE[r[0]]&&ENCOMENDA.includes(r[0]),ml:ML[r[0]]||100,g:r[2],ref:r[3],tag:r[4],desc:r[5],img:'img/'+String(i).padStart(2,'0')+'.webp',foto:'img/'+FUNDO+'/'+String(i).padStart(2,'0')+'.webp'}));
+const pode=p=>p.est||p.enc,lim=p=>p.enc?20:p.est; /* sob encomenda: até 20 por pedido */
 const $=id=>document.getElementById(id),brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let cart={};try{cart=JSON.parse(localStorage.getItem('pe_cart'))||{}}catch(e){}
-for(const k in cart){const e=P[k]?P[k].est:0;if(e)cart[k]=Math.min(cart[k],e);else delete cart[k]} /* só o que tem em estoque */
-const cheio=p=>(cart[p.id]||0)>=p.est;
+for(const k in cart){const e=P[k]?lim(P[k]):0;if(e)cart[k]=Math.min(cart[k],e);else delete cart[k]} /* só o que tem em estoque */
+const cheio=p=>(cart[p.id]||0)>=lim(p);
 const saveC=()=>{try{localStorage.setItem('pe_cart',JSON.stringify(cart))}catch(e){}};
 
 /* marquee */
@@ -325,7 +326,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* catálogo */
 let st={t:'T',q:'',o:'n',ing:null};
-const card=(p,i)=>`<div class="pc"><article class="cd${p.est?'':' ind'}" data-id="${p.id}" style="animation-delay:${Math.min(i,12)*40}ms"><div class="ph" data-open="${p.id}">${!p.est?'<span class="tg off">Indisponível</span>':p.tag?`<span class="tg">${p.tag==='L'?'Lançamento 2026':'Premium'}</span>`:''}<span class="gn ${p.g}">${p.g==='M'?'Masc':'Fem'}</span><img src="${p.foto}" alt="Perfume ${esc(p.nome)} com seus ingredientes" loading="lazy"></div><div class="cbd"><h3>${esc(p.nome)}</h3><div class="ref">Inspirado em <b>${esc(p.ref)}</b></div>${p.nt[3]?`<div class="occ">${p.nt[3]==="n"?"🌙":p.nt[3]==="d"?"☀️":"☀️🌙"} ${OC[p.nt[3]]}</div>`:''}<div class="buy"><span class="pr">${brl(p.preco)}</span>${p.est?`<button class="add" type="button" data-add="${p.id}" aria-label="Pôr ${esc(p.nome)} na sacola" title="Pôr na sacola"${cheio(p)?" disabled":""}>+</button>`:''}</div></div></article></div>`;
+const card=(p,i)=>`<div class="pc"><article class="cd${pode(p)?'':' ind'}" data-id="${p.id}" style="animation-delay:${Math.min(i,12)*40}ms"><div class="ph" data-open="${p.id}">${p.enc?'<span class="tg enc">Sob encomenda</span>':!p.est?'<span class="tg off">Indisponível</span>':p.tag?`<span class="tg">${p.tag==='L'?'Lançamento 2026':'Premium'}</span>`:''}<span class="gn ${p.g}">${p.g==='M'?'Masc':'Fem'}</span><img src="${p.foto}" alt="Perfume ${esc(p.nome)} com seus ingredientes" loading="lazy"></div><div class="cbd"><h3>${esc(p.nome)}</h3><div class="ref">Inspirado em <b>${esc(p.ref)}</b></div>${p.nt[3]?`<div class="occ">${p.nt[3]==="n"?"🌙":p.nt[3]==="d"?"☀️":"☀️🌙"} ${OC[p.nt[3]]}</div>`:''}<div class="buy"><span class="pr">${brl(p.preco)}</span>${pode(p)?`<button class="add" type="button" data-add="${p.id}" aria-label="Pôr ${esc(p.nome)} na sacola" title="Pôr na sacola"${cheio(p)?" disabled":""}>+</button>`:''}</div></div></article></div>`;
 function cat(){
  const q=st.q.trim().toLowerCase();
  let L=P.filter(p=>(st.t==='T'||(st.t==='D'?p.est:p.g===st.t))&&(!st.ing||Ing.tem(p.id,st.ing.k))&&(!q||(p.nome+' '+p.ref).toLowerCase().includes(q)));
@@ -343,15 +344,15 @@ document.addEventListener('pointermove',e=>{if(RM||e.pointerType==='touch')retur
 const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 function fly(from,p){if(RM)return;const im=document.createElement('img');im.src=p.img;im.className='fly';im.alt='';const r=from.getBoundingClientRect(),t=$('cartBtn').getBoundingClientRect();im.style.left=r.left+'px';im.style.top=r.top+'px';document.body.appendChild(im);
  im.animate([{transform:'scale(1)',opacity:1},{transform:`translate(${t.left-r.left}px,${t.top-r.top}px) scale(.2) rotate(360deg)`,opacity:.3}],{duration:700,easing:'cubic-bezier(.5,0,.8,.4)'}).onfinish=()=>{im.remove();$('cartBtn').classList.remove('pop');void $('cartBtn').offsetWidth;$('cartBtn').classList.add('pop')}}
-function add(id,d,src){const q=(cart[id]||0)+d;if(d>0&&q>P[id].est)return;if(q>0)cart[id]=q;else delete cart[id];saveC();if(src&&d>0)fly(src,P[id]);render()}
+function add(id,d,src){const q=(cart[id]||0)+d;if(d>0&&q>lim(P[id]))return;if(q>0)cart[id]=q;else delete cart[id];saveC();if(src&&d>0)fly(src,P[id]);render()}
 function render(){
  const it=P.filter(p=>cart[p.id]),n=cnt(),tot=it.reduce((s,p)=>s+p.preco*cart[p.id],0);
  $('cnt').textContent=n;$('dn').textContent=n;$('dt').textContent=brl(tot);
- $('items').innerHTML=it.length?it.map(p=>`<div class="it"><img src="${p.img}" alt=""><div><b>${esc(p.nome)}</b><small>${brl(p.preco)} cada</small></div><div class="qt"><button type="button" data-m="${p.id}" aria-label="Tirar um">−</button><b>${cart[p.id]}</b><button type="button" data-p="${p.id}" aria-label="Pôr mais um"${cheio(p)?' disabled title="Não há mais frascos deste em estoque"':''}>+</button></div></div>`).join(''):'<div class="vazio">Sua sacola está vazia.<br>Escolha uns perfumes no catálogo.</div>';
+ $('items').innerHTML=it.length?it.map(p=>`<div class="it"><img src="${p.img}" alt=""><div><b>${esc(p.nome)}</b><small>${brl(p.preco)} cada${p.enc?' · sob encomenda':''}</small></div><div class="qt"><button type="button" data-m="${p.id}" aria-label="Tirar um">−</button><b>${cart[p.id]}</b><button type="button" data-p="${p.id}" aria-label="Pôr mais um"${cheio(p)?' disabled title="Não há mais frascos deste em estoque"':''}>+</button></div></div>`).join(''):'<div class="vazio">Sua sacola está vazia.<br>Escolha uns perfumes no catálogo.</div>';
  document.querySelectorAll('[data-add]').forEach(b=>{const c=cheio(P[b.dataset.add]);b.disabled=c;b.title=c?'Todos os frascos disponíveis já estão na sacola':'Pôr na sacola'});
  const msg=txt();$('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;$('wa').style.opacity=n?1:.4;$('wa').style.pointerEvents=n?'auto':'none';
 }
-function txt(){const it=P.filter(p=>cart[p.id]);return 'Oi! Quero fazer um pedido (perfumes 100 ml):\n\n'+it.map(p=>`${cart[p.id]}x ${p.nome} (${brl(p.preco)})`).join('\n')+`\n\nTotal: ${brl(it.reduce((s,p)=>s+p.preco*cart[p.id],0))}`}
+function txt(){const it=P.filter(p=>cart[p.id]);return 'Oi! Quero fazer um pedido de perfumes:\n\n'+it.map(p=>`${cart[p.id]}x ${p.nome} ${p.ml} ml (${brl(p.preco)})${p.enc?' - sob encomenda':''}`).join('\n')+`\n\nTotal: ${brl(it.reduce((s,p)=>s+p.preco*cart[p.id],0))}`}
 const open=(d,on)=>{d.classList.toggle('on',on);$('ov').classList.toggle('on',on)};
 $('cartBtn').onclick=()=>{open($('dr'),true);$('dr').setAttribute('aria-hidden','false')};
 const closeAll=()=>{open($('dr'),false);$('dr').setAttribute('aria-hidden','true');$('md').classList.remove('on')};
@@ -365,7 +366,7 @@ const fases=id=>{const t=Ing.dados[id];if(!t.flat().length)return'';return'<div 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ing]');if(b){st.ing={k:b.dataset.ing,n:b.textContent};st.t='T';st.q='';$('q').value='';document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='T'));closeAll();cat();$('catalogo').scrollIntoView()}else if(e.target.closest('#limpaIng')){st.ing=null;cat()}});
 
 /* modal */
-function modal(id){const p=P[id];$('mb').innerHTML=`<button class="x" type="button" id="mx" aria-label="Fechar">✕</button><div class="im${p.est?'':' ind'}" style="--f:url(${p.foto})"><img src="${p.foto}" alt="Perfume ${esc(p.nome)} com seus ingredientes"></div><div class="tx"><span class="ref" style="color:var(--cy);font-weight:800">${p.g==='M'?'MASCULINO':'FEMININO'} · 100 ml</span><h2>${esc(p.nome)}</h2><div class="ref" style="color:var(--mut)">Inspirado em <b style="color:#fff">${esc(p.ref)}</b></div><p style="margin:6px 0">${esc(p.desc)}</p>${+p.nt[0]?`<ul class="nt"><li>Intensidade <b>${stars(+p.nt[0])}</b></li><li>Projeção <b>${stars(+p.nt[1])}</b></li><li>Fixação <b>${stars(+p.nt[2])}</b></li><li>Ocasião <b class="oc">${OC[p.nt[3]]}</b></li></ul><div class="fnt">${NV[p.id]?`Fixação, projeção e ocasião pelos votos de ${NV[p.id]} pessoas no Fragrantica${NV[p.id]<10?" (poucos votos)":""}. Intensidade = média de fixação e projeção.`:"Este perfume ainda não tem votos no Fragrantica: estimativa pela versão mais parecida da linha."}</div>`:""}${PE[p.id][4]?`<div class="pe"><span>Indicado para</span> ${esc(PE[p.id][4])}</div>`:""}${PE[p.id][0]?`<div class="pe"><span>Família olfativa</span> ${esc(PE[p.id][0])}</div>`:""}${fases(p.id)}<div class="pr">${brl(p.preco)}</div><button class="btn" type="button" id="ma"${!p.est||cheio(p)?' disabled':''}>${!p.est?'Indisponível no momento':cheio(p)?'Já está na sua sacola':'Pôr na sacola'}</button></div>`;
+function modal(id){const p=P[id];$('mb').innerHTML=`<button class="x" type="button" id="mx" aria-label="Fechar">✕</button><div class="im${pode(p)?'':' ind'}" style="--f:url(${p.foto})"><img src="${p.foto}" alt="Perfume ${esc(p.nome)} com seus ingredientes"></div><div class="tx"><span class="ref" style="color:var(--cy);font-weight:800">${p.g==='M'?'MASCULINO':'FEMININO'} · ${p.ml} ml${p.enc?' · SOB ENCOMENDA':''}</span><h2>${esc(p.nome)}</h2><div class="ref" style="color:var(--mut)">Inspirado em <b style="color:#fff">${esc(p.ref)}</b></div><p style="margin:6px 0">${esc(p.desc)}</p>${+p.nt[0]?`<ul class="nt"><li>Intensidade <b>${stars(+p.nt[0])}</b></li><li>Projeção <b>${stars(+p.nt[1])}</b></li><li>Fixação <b>${stars(+p.nt[2])}</b></li><li>Ocasião <b class="oc">${OC[p.nt[3]]}</b></li></ul><div class="fnt">${NV[p.id]?`Fixação, projeção e ocasião pelos votos de ${NV[p.id]} pessoas no Fragrantica${NV[p.id]<10?" (poucos votos)":""}. Intensidade = média de fixação e projeção.`:"Este perfume ainda não tem votos no Fragrantica: estimativa pela versão mais parecida da linha."}</div>`:""}${PE[p.id][4]?`<div class="pe"><span>Indicado para</span> ${esc(PE[p.id][4])}</div>`:""}${PE[p.id][0]?`<div class="pe"><span>Família olfativa</span> ${esc(PE[p.id][0])}</div>`:""}${fases(p.id)}<div class="pr">${brl(p.preco)}</div><button class="btn" type="button" id="ma"${!pode(p)||cheio(p)?' disabled':''}>${!pode(p)?'Indisponível no momento':cheio(p)?'Já está na sua sacola':p.enc?'Encomendar':'Pôr na sacola'}</button></div>`;
  $('md').classList.add('on');$('ov').classList.add('on');$('mx').onclick=closeAll;$('ma').onclick=()=>{add(id,1,$('mb').querySelector('.im img'));closeAll();$('cartBtn').focus()};$('mx').focus()}
 $('md').addEventListener('click',e=>{if(e.target===$('md'))closeAll()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){add(+a.dataset.add,1,a.closest('.cd').querySelector('img'));return}const o=e.target.closest('[data-open]');if(o)modal(+o.dataset.open)});
