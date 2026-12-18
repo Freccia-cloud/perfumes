@@ -80,6 +80,7 @@ nav.nv .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .b3{right:2%;top:7%;width:27%!important;animation:fl 5.5s ease-in-out -1s infinite}
 .l2{z-index:3}.b4{left:16%;top:44%;width:32%!important;animation:fl 5.2s ease-in-out -3s infinite}.b5{right:20%;top:43%;width:23%!important;animation:fl 5.8s ease-in-out -4s infinite}
 @keyframes fl{50%{transform:translateY(-22px) rotate(2deg)}}
+@media(min-width:861px){.hero .mascote{margin-left:clamp(80px,9.9vw,126px)}} /* PC: logo centralizada sobre a frase */
 .scroll{position:absolute;bottom:18px;left:50%;width:26px;height:44px;border:2px solid #fff;border-radius:14px;z-index:2}
 .scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.5s infinite}
 @keyframes sc{to{transform:translateY(14px);opacity:0}}
@@ -237,7 +238,7 @@ footer .logo{display:inline-block;margin-bottom:8px}
 .qz h2{font-size:clamp(40px,7vw,84px)}
 .qbox{animation:glow 3s infinite}
 </style>
-<footer><div class="wrap"><a class="logo" href="#topo"><img src="img/logo-branca.webp" alt="Ocean Drive Perfumes"></a><div>Linha 100 ml. Fragrâncias inspiradas em perfumes famosos, não são os produtos originais. Fotos e notas olfativas da linha Paris Elysees: perfumeparis.com.br. Fixação e projeção: votos do Fragrantica.</div></div></footer>
+<footer><div class="wrap"><a class="logo" href="#topo"><img src="img/logo-branca.webp" alt="Ocean Drive Perfumes"></a></div></footer>
 
 <style>
 #ov{position:fixed;inset:0;background:#0009;backdrop-filter:blur(4px);z-index:70;opacity:0;pointer-events:none;transition:opacity .3s}
